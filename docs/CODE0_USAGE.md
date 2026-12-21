@@ -99,14 +99,24 @@
 ---
 
 ## Activity 5: Backend API Testing and Debugging
-- **Status**: Pending
-- **Date**: _TBD_
-- **Development Problem**: _TBD_
-- **Actual Prompt Used**: _Reference `docs/CODE0_PROMPTS.md` (Prompt 5)_
-- **Code0 Suggestions**: _TBD_
-- **Files Modified**: _TBD_
-- **Changes Accepted / Rejected**: _TBD_
-- **Independent Verification Performed**: _TBD_
-- **Test Results**: _TBD_
-- **Final Outcome**: _TBD_
-- **Related Git Commit**: _TBD_
+- **Status**: Completed & Verified
+- **Date**: 2026-12-21
+- **Development Problem**: Implement an isolated backend integration test suite using Vitest, Supertest, and `mongodb-memory-server` covering authentication, RBAC, ticket lifecycle CRUD, automatic & manual agent assignment, SLA calculations, internal note privacy, resolution history, and notification access control.
+- **Actual Prompt Used**:
+  > Act as a backend quality assurance engineer. Analyze my completed SupportDesk MERN application. Implement automated backend integration tests using Vitest, Supertest and an isolated MongoDB testing environment covering authentication, RBAC, ticket management, automatic agent assignment, SLA calculations, comment visibility, resolution history, and notifications (including duplicate registration, incorrect login, unauthorized access, cross-customer isolation, invalid input, status transitions, no available agents, SLA accuracy, internal note privacy, invalid ObjectIds, and deleted ticket access).
+- **Code0 Suggestions**: Created all five integration test suites (`auth.test.js`, `ticket.test.js`, `assignment.test.js`, `sla.test.js`, `accessControl.test.js`), shared isolated MongoMemoryServer test harness (`server/tests/helpers/testApp.js`), and updated `server/vitest.config.js` (`fileParallelism: false`) before Code0's usage limit was reached prior to running the suite.
+- **Files Modified**:
+  - `server/tests/auth.test.js`
+  - `server/tests/ticket.test.js`
+  - `server/tests/assignment.test.js`
+  - `server/tests/sla.test.js`
+  - `server/tests/accessControl.test.js`
+  - `server/tests/helpers/testApp.js`
+  - `server/vitest.config.js`
+- **Changes Accepted / Rejected**: All five Code0-authored test files accepted verbatim without weakening any assertions. On initial execution via Antigravity, all 5 suites failed in `beforeAll` due to a 1-line `mongodb-memory-server` v10 API mismatch in `server/tests/helpers/testApp.js` (`mongoServer.getUri()` omits the DB name unless passed `mongoServer.getUri('supportdesk_integration_test')`). Fixed that single harness line so tests run against the isolated in-memory database.
+- **Independent Verification Performed**:
+  - Audited every test case across all 5 files against `docs/TEST_PLAN.md` and confirmed zero connections to any external or production database.
+  - Executed `npm run test:server` and `npm run lint --workspace=server`.
+- **Test Results**: **31 passed, 0 failed, 0 skipped** across 5 test files (`auth.test.js`: 8, `ticket.test.js`: 8, `sla.test.js`: 7, `assignment.test.js`: 5, `accessControl.test.js`: 3). ESLint passed with 0 errors.
+- **Final Outcome**: Activity 5 complete; full backend integration test suite passes cleanly.
+- **Related Git Commit**: Recorded in the Activity 5 commit on `main`.
