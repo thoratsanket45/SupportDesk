@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -5,6 +8,10 @@ import morgan from 'morgan';
 import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
 import mongoose from 'mongoose';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const CLIENT_DIST_DIR = path.resolve(__dirname, '../..', 'client/dist');
 
 import { env } from './config/env.js';
 import { csrfProtection } from './middleware/csrfMiddleware.js';
@@ -35,7 +42,22 @@ export function createApp() {
 
   app.set('trust proxy', 1);
 
-  app.use(helmet());
+  app.use(
+    helmet({
+      contentSecurityPolicy: env.isProduction
+        ? {
+            directives: {
+              defaultSrc: ["'self'"],
+              scriptSrc: ["'self'"],
+              styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+              fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+              imgSrc: ["'self'", 'data:', 'blob:'],
+              connectSrc: ["'self'"],
+            },
+          }
+        : false,
+    })
+  );
   app.use(
     cors({
       origin: env.clientOrigin,
@@ -97,6 +119,16 @@ export function createApp() {
   app.use('/api/users', userRoutes);
   app.use('/api/analytics', analyticsRoutes);
   app.use('/api/reports', reportRoutes);
+
+  // Serve built React SPA from the same origin in production (guarantees SameSite=Lax auth/CSRF cookies work cleanly)
+  const shouldServeClient =
+    (env.isProduction || process.env.SERVE_CLIENT === 'true') && fs.existsSync(CLIENT_DIST_DIR);
+  if (shouldServeClient) {
+    app.use(express.static(CLIENT_DIST_DIR));
+    app.get(/^\/(?!api(\/|$)).*/, (_req, res) => {
+      res.sendFile(path.join(CLIENT_DIST_DIR, 'index.html'));
+    });
+  }
 
   app.use(notFoundHandler);
   app.use(errorHandler);

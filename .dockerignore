@@ -1,0 +1,12 @@
+node_modules
+client/node_modules
+server/node_modules
+client/dist
+.git
+.code0
+.env
+client/.env
+server/.env
+docs
+coverage
+*.log
