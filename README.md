@@ -98,21 +98,27 @@ cp server/.env.example server/.env
 ```
 
 Key environment variables:
-- `client/.env`: `VITE_API_BASE_URL`, `VITE_USE_DEMO_FIXTURES` (`true` for dev preview before Code0 backend activities complete; set `false` for live MongoDB integration)
-- `server/.env`: `PORT`, `CLIENT_ORIGIN`, `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `COOKIE_NAME`, `CSRF_COOKIE_NAME`
+- `client/.env`: `VITE_API_BASE_URL`, `VITE_USE_DEMO_FIXTURES=false` (live backend API integration; isolated preview fixtures are disabled by default and blocked in production builds)
+- `server/.env`: `PORT`, `CLIENT_ORIGIN`, `MONGODB_URI`, `JWT_SECRET` (minimum 32 characters), `JWT_EXPIRES_IN`, `COOKIE_NAME`, `CSRF_COOKIE_NAME`
 
 ---
 
 ## 9. Database Setup
 
-Start a local MongoDB instance (`mongodb://127.0.0.1:27017/supportdesk`) or configure a MongoDB Atlas connection string in `server/.env`. Once Code0 Activities 1 & 2 are completed, the development seed script will be added to populate sample admin, agent, customer, and ticket records.
+Start a local MongoDB instance (`mongodb://127.0.0.1:27017/supportdesk`) or configure a MongoDB Atlas URI in `server/.env`, then run the idempotent development seed script:
+
+```bash
+npm run seed
+```
+
+The seed script creates 1 administrator, 3 support agents, 5 customers, and 25 realistic tickets (including overdue, resolved, closed, reopened, and rated examples), preserves existing data on repeat runs, and refuses to execute when `NODE_ENV=production`.
 
 ---
 
 ## 10. Development & Testing Commands
 
 ```bash
-# Run frontend preview only
+# Run frontend dev server only
 npm run dev:client
 
 # Run backend API server only
@@ -121,14 +127,20 @@ npm run dev:server
 # Run both client and server concurrently
 npm run dev
 
+# Seed development database (idempotent, dev-only)
+npm run seed
+
 # Build frontend for production
 npm run build
 
-# Run frontend automated tests
+# Run frontend automated tests (8 tests — Vitest + React Testing Library)
 npm run test:client
 
-# Run backend integration tests (available after Code0 Activity 5)
+# Run backend integration tests (31 tests — Vitest + Supertest + MongoDB Memory Server)
 npm run test:server
+
+# Run all frontend and backend tests
+npm test
 
 # Lint client and server
 npm run lint
@@ -144,26 +156,29 @@ Complete endpoint specifications, validation rules, RBAC permissions, and respon
 
 ## 12. Application Screenshots
 
-_Screenshots will be captured and added here after all five Code0 activities are completed and the full application is verified end-to-end against live MongoDB._
+_Screenshots have not been captured yet — see the verified live test results and architecture docs while a local MongoDB instance is configured for visual walkthrough capture._
 
 ---
 
 ## 13. AI-Assisted Development & Code0 Activities
 
 This project follows a strict division of ownership between Antigravity and the **Code0 VS Code Extension**:
-- **Code0 Activity 1**: MongoDB Schema Design (`User`, `Ticket`, `Comment`, `ActivityLog`, `Notification`) — _Pending_
-- **Code0 Activity 2**: Authentication & RBAC (`authController`, `authRoutes`, `authMiddleware`, `roleMiddleware`, `authService`, `tokenUtils`) — _Pending_
-- **Code0 Activity 3**: Ticket Management REST APIs (`ticketController`, `ticketRoutes`, `ticketService`, `ticketValidator`) — _Pending_
-- **Code0 Activity 4**: Automatic Agent Assignment & SLA Management (`assignmentService`, `slaService`, `slaCalculator`) — _Pending_
-- **Code0 Activity 5**: Backend Integration Testing & Debugging (`server/tests/*.test.js`) — _Pending_
+- **Code0 Activity 1**: MongoDB Schema Design (`User`, `Ticket`, `Comment`, `ActivityLog`, `Notification`) — _Completed & Verified_
+- **Code0 Activity 2**: Authentication & RBAC (`authController`, `authRoutes`, `authMiddleware`, `roleMiddleware`, `authService`, `tokenUtils`, `authValidator`) — _Completed & Verified_
+- **Code0 Activity 3**: Ticket Management REST APIs (`ticketController`, `ticketRoutes`, `ticketService`, `ticketValidator`) — _Completed & Verified_
+- **Code0 Activity 4**: Automatic Agent Assignment & SLA Management (`assignmentService`, `slaService`, `slaCalculator`) — _Completed & Verified_
+- **Code0 Activity 5**: Backend Integration Testing & Debugging (`server/tests/*.test.js`) — _Authored in Code0, harness URI fix verified (`31/31` passing)_
 
-Detailed prompts, acceptance criteria, and the activity log are maintained in [docs/CODE0_TASKS.md](./docs/CODE0_TASKS.md), [docs/CODE0_PROMPTS.md](./docs/CODE0_PROMPTS.md), and [docs/CODE0_USAGE.md](./docs/CODE0_USAGE.md).
+Detailed prompts, acceptance criteria, and the verified activity log are maintained in [docs/CODE0_TASKS.md](./docs/CODE0_TASKS.md), [docs/CODE0_PROMPTS.md](./docs/CODE0_PROMPTS.md), and [docs/CODE0_USAGE.md](./docs/CODE0_USAGE.md).
 
 ---
 
 ## 14. Known Limitations & Future Enhancements
 
-- **Current Status**: Backend endpoints dependent on Code0 Activities 1–4 intentionally fail closed with HTTP `503` until those activities are completed in Code0.
+- **Current Limitations**:
+  - Automatic assignment uses an optimistic-lock claim on `lastAssignedAt` without multi-document MongoDB transactions; simultaneous ticket creations under high concurrency can briefly observe slightly stale workload snapshots (documented in `server/src/services/assignmentService.js`).
+  - SLA calculations use 24x7 elapsed UTC clock hours rather than custom business-hour calendars.
+  - Notifications rely on lightweight React Query polling rather than WebSockets.
 - **Future Enhancements**: Email/SMTP notifications, file attachments on tickets, canned agent responses, and business-hours SLA calendars.
 
 ---
