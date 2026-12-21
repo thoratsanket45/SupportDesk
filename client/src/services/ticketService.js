@@ -2,12 +2,18 @@ import { apiClient } from './apiClient';
 import { IS_DEMO_MODE } from '../config/env';
 import { demoStore } from '../mocks/demoFixtures';
 
+function cleanParams(params = {}) {
+  return Object.fromEntries(
+    Object.entries(params).filter(([, value]) => value !== '' && value !== null && value !== undefined)
+  );
+}
+
 export const ticketService = {
   async list(params = {}) {
     if (IS_DEMO_MODE) {
       return demoStore.listTickets(params);
     }
-    const { data } = await apiClient.get('/tickets', { params });
+    const { data } = await apiClient.get('/tickets', { params: cleanParams(params) });
     return data.data;
   },
 

@@ -2,12 +2,18 @@ import { apiClient } from './apiClient';
 import { IS_DEMO_MODE } from '../config/env';
 import { demoStore } from '../mocks/demoFixtures';
 
+function cleanParams(params = {}) {
+  return Object.fromEntries(
+    Object.entries(params).filter(([, value]) => value !== '' && value !== null && value !== undefined)
+  );
+}
+
 export const userService = {
   async list(params = {}) {
     if (IS_DEMO_MODE) {
       return demoStore.listUsers(params);
     }
-    const { data } = await apiClient.get('/users', { params });
+    const { data } = await apiClient.get('/users', { params: cleanParams(params) });
     return data.data;
   },
 
@@ -90,7 +96,7 @@ export const reportService = {
       return new Blob([`${header}\n${rows.join('\n')}`], { type: 'text/csv;charset=utf-8;' });
     }
     const response = await apiClient.get('/reports/tickets/export', {
-      params,
+      params: cleanParams(params),
       responseType: 'blob',
     });
     return response.data;
