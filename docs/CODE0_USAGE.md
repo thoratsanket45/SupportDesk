@@ -29,17 +29,28 @@
 ---
 
 ## Activity 2: Authentication and Role-Based Authorization
-- **Status**: Pending
-- **Date**: _TBD_
-- **Development Problem**: _TBD_
-- **Actual Prompt Used**: _Reference `docs/CODE0_PROMPTS.md` (Prompt 2)_
-- **Code0 Suggestions**: _TBD_
-- **Files Modified**: _TBD_
-- **Changes Accepted / Rejected**: _TBD_
-- **Independent Verification Performed**: _TBD_
-- **Test Results**: _TBD_
-- **Final Outcome**: _TBD_
-- **Related Git Commit**: _TBD_
+- **Status**: Completed & Verified
+- **Date**: 2026-12-21
+- **Development Problem**: Implement secure JWT + HTTP-only cookie authentication, CSRF double-submit cookie issuance, bcrypt password hashing, customer-only public registration, inactive account rejection, and Express RBAC middleware.
+- **Actual Prompt Used**:
+  > Analyze the existing SupportDesk project, database models and API contracts. Implement secure authentication and role-based authorization using Node.js, Express.js, MongoDB, bcrypt and JWT (customer registration, login, logout, get current authenticated user, password hashing, JWT generation and verification, HTTP-only cookie authentication, CSRF protection for state-changing requests, authentication middleware, role-based authorization middleware, inactive account rejection, appropriate error handling). Prevent public registration from creating administrator or agent accounts and ensure password hashes are never returned in API responses.
+- **Code0 Suggestions**: Implemented `tokenUtils.js` (HS256 JWT + HTTP-only auth cookie + 32-byte random CSRF cookie), `authService.js` (bcrypt cost 12, 72-byte guard, hardcoded `customer` role on public registration, inactive account 403), `authMiddleware.js`, `roleMiddleware.js`, `authController.js`, `authRoutes.js`, `authValidator.js` (strict Zod schemas rejecting extraneous role fields), and tightened `csrfMiddleware.js` so cookie-authenticated logout also enforces CSRF verification.
+- **Files Modified**:
+  - `server/src/utils/tokenUtils.js`
+  - `server/src/services/authService.js`
+  - `server/src/middleware/authMiddleware.js`
+  - `server/src/middleware/roleMiddleware.js`
+  - `server/src/controllers/authController.js`
+  - `server/src/routes/authRoutes.js`
+  - `server/src/validators/authValidator.js`
+  - `server/src/middleware/csrfMiddleware.js`
+- **Changes Accepted / Rejected**: All generated files and the `csrfMiddleware.js` hardening accepted without modification.
+- **Independent Verification Performed**:
+  - Inspected all files against `docs/API_CONTRACTS.md`, `server/src/middleware/code0Guards.js`, and `server/src/services/userService.js` (`hashPassword` export confirmed).
+  - Verified `getCode0ModuleStatus()` reports `auth: true`.
+- **Test Results**: `npm run lint --workspace=server` passed with 0 errors and 0 warnings.
+- **Final Outcome**: Activity 2 integrated cleanly into Express auth routes and RBAC guards.
+- **Related Git Commit**: Recorded in the Activity 2 commit on `main`.
 
 ---
 

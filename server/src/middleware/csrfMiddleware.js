@@ -2,7 +2,7 @@ import { env } from '../config/env.js';
 import { AppError } from '../utils/AppError.js';
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
-const EXEMPT_PATHS = new Set(['/api/auth/login', '/api/auth/register', '/api/auth/logout']);
+const EXEMPT_PATHS = new Set(['/api/auth/login', '/api/auth/register']);
 
 /**
  * Double-submit cookie CSRF protection for cookie-authenticated mutations.
