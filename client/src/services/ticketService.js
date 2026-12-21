@@ -1,6 +1,10 @@
 import { apiClient } from './apiClient';
 import { IS_DEMO_MODE } from '../config/env';
-import { demoStore } from '../mocks/demoFixtures';
+
+async function getDemoStore() {
+  const { demoStore } = await import('../mocks/demoFixtures');
+  return demoStore;
+}
 
 function cleanParams(params = {}) {
   return Object.fromEntries(
@@ -11,7 +15,7 @@ function cleanParams(params = {}) {
 export const ticketService = {
   async list(params = {}) {
     if (IS_DEMO_MODE) {
-      return demoStore.listTickets(params);
+      return (await getDemoStore()).listTickets(params);
     }
     const { data } = await apiClient.get('/tickets', { params: cleanParams(params) });
     return data.data;
@@ -19,7 +23,7 @@ export const ticketService = {
 
   async getById(id) {
     if (IS_DEMO_MODE) {
-      return demoStore.getTicketById(id);
+      return (await getDemoStore()).getTicketById(id);
     }
     const { data } = await apiClient.get(`/tickets/${id}`);
     return data.data.ticket;
@@ -27,7 +31,7 @@ export const ticketService = {
 
   async create(payload) {
     if (IS_DEMO_MODE) {
-      return demoStore.createTicket(payload);
+      return (await getDemoStore()).createTicket(payload);
     }
     const { data } = await apiClient.post('/tickets', payload);
     return data.data.ticket;
@@ -35,7 +39,7 @@ export const ticketService = {
 
   async updateStatus(id, payload) {
     if (IS_DEMO_MODE) {
-      return demoStore.updateTicketStatus(id, payload);
+      return (await getDemoStore()).updateTicketStatus(id, payload);
     }
     const { data } = await apiClient.patch(`/tickets/${id}/status`, payload);
     return data.data.ticket;
@@ -43,7 +47,7 @@ export const ticketService = {
 
   async updatePriority(id, priority) {
     if (IS_DEMO_MODE) {
-      return demoStore.updateTicketPriority(id, priority);
+      return (await getDemoStore()).updateTicketPriority(id, priority);
     }
     const { data } = await apiClient.patch(`/tickets/${id}/priority`, { priority });
     return data.data.ticket;
@@ -51,7 +55,7 @@ export const ticketService = {
 
   async assignAgent(id, agentId) {
     if (IS_DEMO_MODE) {
-      return demoStore.assignTicket(id, agentId);
+      return (await getDemoStore()).assignTicket(id, agentId);
     }
     const { data } = await apiClient.patch(`/tickets/${id}/assign`, { agentId });
     return data.data.ticket;
@@ -59,7 +63,7 @@ export const ticketService = {
 
   async submitRating(id, payload) {
     if (IS_DEMO_MODE) {
-      return demoStore.submitRating(id, payload);
+      return (await getDemoStore()).submitRating(id, payload);
     }
     const { data } = await apiClient.post(`/tickets/${id}/rating`, payload);
     return data.data.ticket;

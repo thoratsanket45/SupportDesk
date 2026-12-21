@@ -1,11 +1,15 @@
 import { apiClient } from './apiClient';
 import { IS_DEMO_MODE } from '../config/env';
-import { demoStore } from '../mocks/demoFixtures';
+
+async function getDemoStore() {
+  const { demoStore } = await import('../mocks/demoFixtures');
+  return demoStore;
+}
 
 export const commentService = {
   async listByTicket(ticketId) {
     if (IS_DEMO_MODE) {
-      return demoStore.getComments(ticketId);
+      return (await getDemoStore()).getComments(ticketId);
     }
     const { data } = await apiClient.get(`/tickets/${ticketId}/comments`);
     return data.data.comments;
@@ -13,7 +17,7 @@ export const commentService = {
 
   async create(ticketId, payload) {
     if (IS_DEMO_MODE) {
-      return demoStore.addComment(ticketId, payload);
+      return (await getDemoStore()).addComment(ticketId, payload);
     }
     const { data } = await apiClient.post(`/tickets/${ticketId}/comments`, payload);
     return data.data.comment;
@@ -23,7 +27,7 @@ export const commentService = {
 export const activityService = {
   async listByTicket(ticketId) {
     if (IS_DEMO_MODE) {
-      return demoStore.getTicketActivity(ticketId);
+      return (await getDemoStore()).getTicketActivity(ticketId);
     }
     const { data } = await apiClient.get(`/tickets/${ticketId}/activity`);
     return data.data.activities;
@@ -31,7 +35,7 @@ export const activityService = {
 
   async listAll(params = {}) {
     if (IS_DEMO_MODE) {
-      return demoStore.getAllActivity(params);
+      return (await getDemoStore()).getAllActivity(params);
     }
     const { data } = await apiClient.get('/activity', { params });
     return data.data;
@@ -41,7 +45,7 @@ export const activityService = {
 export const notificationService = {
   async list(params = {}) {
     if (IS_DEMO_MODE) {
-      return demoStore.getNotifications(params);
+      return (await getDemoStore()).getNotifications(params);
     }
     const { data } = await apiClient.get('/notifications', { params });
     return data.data;
@@ -49,7 +53,7 @@ export const notificationService = {
 
   async markRead(id) {
     if (IS_DEMO_MODE) {
-      return demoStore.markNotificationRead(id);
+      return (await getDemoStore()).markNotificationRead(id);
     }
     const { data } = await apiClient.patch(`/notifications/${id}/read`);
     return data.data.notification;
@@ -57,7 +61,7 @@ export const notificationService = {
 
   async markAllRead() {
     if (IS_DEMO_MODE) {
-      return demoStore.markAllNotificationsRead();
+      return (await getDemoStore()).markAllNotificationsRead();
     }
     const { data } = await apiClient.patch('/notifications/read-all');
     return data.data;

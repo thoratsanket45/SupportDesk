@@ -57,11 +57,11 @@ export function AnalyticsReportsPage() {
             Performance metrics, SLA compliance, customer satisfaction, and CSV reporting.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <select
             value={days}
             onChange={(e) => setDays(Number(e.target.value))}
-            className="input-field w-auto text-xs"
+            className="input-field w-auto min-w-[132px] text-xs"
           >
             <option value={7}>Last 7 days</option>
             <option value={14}>Last 14 days</option>
@@ -109,7 +109,7 @@ export function AnalyticsReportsPage() {
       )}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="card-surface p-5">
+        <div className="card-surface min-w-0 overflow-hidden p-5">
           <h2 className="text-sm font-semibold text-[#0F172A] dark:text-white">
             Created vs. Resolved Tickets
           </h2>
@@ -117,19 +117,19 @@ export function AnalyticsReportsPage() {
             <TicketTrendChart data={trends} />
           </div>
         </div>
-        <div className="card-surface p-5">
+        <div className="card-surface min-w-0 overflow-hidden p-5">
           <h2 className="text-sm font-semibold text-[#0F172A] dark:text-white">Agent Performance</h2>
           <div className="mt-4">
             <AgentWorkloadChart data={agents} />
           </div>
         </div>
-        <div className="card-surface p-5">
+        <div className="card-surface min-w-0 overflow-hidden p-5">
           <h2 className="text-sm font-semibold text-[#0F172A] dark:text-white">Priority Breakdown</h2>
           <div className="mt-4">
             <PriorityDistributionChart data={stats?.byPriority || []} />
           </div>
         </div>
-        <div className="card-surface p-5">
+        <div className="card-surface min-w-0 overflow-hidden p-5">
           <h2 className="text-sm font-semibold text-[#0F172A] dark:text-white">Status Breakdown</h2>
           <div className="mt-4">
             <StatusDistributionChart data={stats?.byStatus || []} />

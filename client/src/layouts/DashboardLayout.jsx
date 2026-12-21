@@ -60,12 +60,16 @@ const NAV_BY_ROLE = {
 
 function buildBreadcrumbs(pathname) {
   const segments = pathname.split('/').filter(Boolean);
-  return segments.map((seg, idx) => ({
-    label: seg
-      .replace(/-/g, ' ')
-      .replace(/\b\w/g, (c) => c.toUpperCase()),
-    path: `/${segments.slice(0, idx + 1).join('/')}`,
-  }));
+  return segments.map((seg, idx) => {
+    const isObjectId = /^[a-f0-9]{24}$/i.test(seg);
+    const label = isObjectId
+      ? 'Details'
+      : seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    return {
+      label,
+      path: `/${segments.slice(0, idx + 1).join('/')}`,
+    };
+  });
 }
 
 export function DashboardLayout() {
@@ -148,7 +152,7 @@ export function DashboardLayout() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950">
+    <div className="min-h-screen overflow-x-hidden bg-[#F8FAFC] dark:bg-slate-950">
       {IS_DEMO_MODE && (
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-200 bg-indigo-50 px-4 py-2 text-xs text-indigo-900 dark:border-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-200">
           <div className="flex items-center gap-2">
@@ -239,9 +243,9 @@ export function DashboardLayout() {
         )}
 
         {/* Main Content Column */}
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex min-w-0 flex-1 flex-col overflow-x-hidden">
           <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E2E8F0] bg-white/95 px-4 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 lg:px-6">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
@@ -250,7 +254,7 @@ export function DashboardLayout() {
               >
                 <Menu className="h-5 w-5" />
               </button>
-              <nav aria-label="Breadcrumb" className="hidden items-center gap-1.5 text-xs text-[#64748B] sm:flex">
+              <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1.5 truncate text-xs text-[#64748B] sm:flex">
                 {breadcrumbs.map((crumb, idx) => (
                   <span key={crumb.path} className="flex items-center gap-1.5">
                     {idx > 0 && <span>/</span>}

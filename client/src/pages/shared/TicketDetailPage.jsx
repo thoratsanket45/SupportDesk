@@ -16,6 +16,15 @@ import { formatDateTime, formatRelativeTime } from '../../utils/dateUtils';
 import { useAuth } from '../../context/AuthContext';
 import { cn } from '../../utils/cn';
 
+const VALID_STAFF_TRANSITIONS = {
+  Open: ['In Progress', 'Waiting for Customer', 'Resolved'],
+  'In Progress': ['Waiting for Customer', 'Resolved'],
+  'Waiting for Customer': ['In Progress', 'Resolved'],
+  Resolved: ['Closed', 'Reopened'],
+  Reopened: ['In Progress', 'Waiting for Customer', 'Resolved'],
+  Closed: [],
+};
+
 export function TicketDetailPage() {
   const { id } = useParams();
   const { user } = useAuth();
@@ -392,11 +401,15 @@ export function TicketDetailPage() {
                     }}
                     className="input-field mt-1"
                   >
-                    {TICKET_STATUSES.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
+                    {TICKET_STATUSES.map((s) => {
+                      const allowedNext = VALID_STAFF_TRANSITIONS[ticket.status] || [];
+                      const isDisabled = s !== ticket.status && !allowedNext.includes(s);
+                      return (
+                        <option key={s} value={s} disabled={isDisabled}>
+                          {s}
+                        </option>
+                      );
+                    })}
                   </select>
                 </div>
 
@@ -413,7 +426,11 @@ export function TicketDetailPage() {
                   />
                   <button
                     type="button"
-                    disabled={!resolutionText.trim() || statusMutation.isPending}
+                    disabled={
+                      !resolutionText.trim() ||
+                      statusMutation.isPending ||
+                      ['Resolved', 'Closed'].includes(ticket.status)
+                    }
                     onClick={() =>
                       statusMutation.mutate({
                         status: 'Resolved',

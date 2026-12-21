@@ -16,9 +16,9 @@
 - [x] **Activity 5**: Backend Integration Tests (`server/tests/{auth,ticket,assignment,sla,accessControl}.test.js`) — _Authored in Code0, harness URI fix verified (`31/31` passed)_
 
 ## Post-Code0 Integration Checklist (Phase 5)
-- [x] Implement development seed script (`server/src/scripts/seed.js`) after Activities 1 & 2
-- [x] Disable demo fixtures by default for live runtime (`VITE_USE_DEMO_FIXTURES=false` in `client/.env.example`)
+- [x] Implement and verify idempotent development seed script (`server/src/scripts/seed.js`) against live MongoDB (`9 users, 25 tickets`; `0` duplicates on re-run)
+- [x] Remove development fixtures from normal runtime (`VITE_USE_DEMO_FIXTURES=false`, lazy dev-only dynamic import, Vite `/api` proxy)
+- [x] End-to-end live browser verification across Customer, Agent, Admin, and mobile viewport against real Express + MongoDB
 - [x] Run full frontend (`8/8`) + backend (`31/31`) automated test suites
-- [x] Verify ESLint (`0 errors`) and production frontend build (`vite build`)
+- [x] Verify ESLint (`0 errors, 0 warnings`) and production frontend build (`vite build`)
 - [x] Final deployment readiness check (`docs/DEPLOYMENT.md`)
-- [ ] Capture live application screenshots for `README.md` (pending live browser walkthrough)

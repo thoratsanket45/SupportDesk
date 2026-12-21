@@ -1,11 +1,15 @@
 import { apiClient } from './apiClient';
 import { IS_DEMO_MODE } from '../config/env';
-import { demoStore } from '../mocks/demoFixtures';
+
+async function getDemoStore() {
+  const { demoStore } = await import('../mocks/demoFixtures');
+  return demoStore;
+}
 
 export const authService = {
   async getMe() {
     if (IS_DEMO_MODE) {
-      return demoStore.getCurrentUser();
+      return (await getDemoStore()).getCurrentUser();
     }
     const { data } = await apiClient.get('/auth/me');
     return data.data.user;
@@ -13,7 +17,7 @@ export const authService = {
 
   async login(credentials) {
     if (IS_DEMO_MODE) {
-      return demoStore.login(credentials);
+      return (await getDemoStore()).login(credentials);
     }
     const { data } = await apiClient.post('/auth/login', credentials);
     return data.data.user;
@@ -21,7 +25,7 @@ export const authService = {
 
   async register(payload) {
     if (IS_DEMO_MODE) {
-      return demoStore.register(payload);
+      return (await getDemoStore()).register(payload);
     }
     const { data } = await apiClient.post('/auth/register', payload);
     return data.data.user;
@@ -29,7 +33,7 @@ export const authService = {
 
   async logout() {
     if (IS_DEMO_MODE) {
-      demoStore.logout();
+      (await getDemoStore()).logout();
       return;
     }
     await apiClient.post('/auth/logout');

@@ -64,12 +64,12 @@ export function AdminDashboardPage() {
             Real-time overview of ticket volume, SLA performance, and agent capacity.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <select
             aria-label="Date range"
             value={days}
             onChange={(e) => setDays(Number(e.target.value))}
-            className="input-field w-auto text-xs"
+            className="input-field w-auto min-w-[132px] text-xs"
           >
             <option value={7}>Last 7 days</option>
             <option value={14}>Last 14 days</option>
@@ -106,7 +106,7 @@ export function AdminDashboardPage() {
 
       {/* Charts */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="card-surface p-5">
+        <div className="card-surface min-w-0 overflow-hidden p-5">
           <h2 className="text-sm font-semibold text-[#0F172A] dark:text-white">
             Ticket Creation &amp; Resolution Trend
           </h2>
@@ -115,7 +115,7 @@ export function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="card-surface p-5">
+        <div className="card-surface min-w-0 overflow-hidden p-5">
           <h2 className="text-sm font-semibold text-[#0F172A] dark:text-white">
             Agent Workload Distribution
           </h2>
@@ -124,7 +124,7 @@ export function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="card-surface p-5">
+        <div className="card-surface min-w-0 overflow-hidden p-5">
           <h2 className="text-sm font-semibold text-[#0F172A] dark:text-white">
             Tickets by Priority
           </h2>
@@ -133,7 +133,7 @@ export function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="card-surface p-5">
+        <div className="card-surface min-w-0 overflow-hidden p-5">
           <h2 className="text-sm font-semibold text-[#0F172A] dark:text-white">
             Tickets by Status
           </h2>
@@ -145,7 +145,7 @@ export function AdminDashboardPage() {
 
       {/* Bottom Grid: Recent Tickets + Activity Timeline */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="card-surface overflow-hidden lg:col-span-2">
+        <div className="card-surface min-w-0 overflow-hidden lg:col-span-2">
           <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-4 dark:border-slate-800">
             <h2 className="text-sm font-semibold text-[#0F172A] dark:text-white">Recent Tickets</h2>
             <Link to="/admin/tickets" className="text-xs font-medium text-[#4F46E5] hover:underline">

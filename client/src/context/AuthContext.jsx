@@ -2,7 +2,6 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import { useQueryClient } from '@tanstack/react-query';
 import { authService } from '../services/authService';
 import { IS_DEMO_MODE } from '../config/env';
-import { demoStore } from '../mocks/demoFixtures';
 
 const AuthContext = createContext(null);
 
@@ -46,8 +45,9 @@ export function AuthProvider({ children }) {
     queryClient.clear();
   };
 
-  const switchDemoRole = (role) => {
+  const switchDemoRole = async (role) => {
     if (!IS_DEMO_MODE) return null;
+    const { demoStore } = await import('../mocks/demoFixtures');
     const nextUser = demoStore.switchDemoRole(role);
     setUser(nextUser ? { ...nextUser } : null);
     queryClient.clear();

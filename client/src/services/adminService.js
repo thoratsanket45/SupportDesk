@@ -1,6 +1,10 @@
 import { apiClient } from './apiClient';
 import { IS_DEMO_MODE } from '../config/env';
-import { demoStore } from '../mocks/demoFixtures';
+
+async function getDemoStore() {
+  const { demoStore } = await import('../mocks/demoFixtures');
+  return demoStore;
+}
 
 function cleanParams(params = {}) {
   return Object.fromEntries(
@@ -11,7 +15,7 @@ function cleanParams(params = {}) {
 export const userService = {
   async list(params = {}) {
     if (IS_DEMO_MODE) {
-      return demoStore.listUsers(params);
+      return (await getDemoStore()).listUsers(params);
     }
     const { data } = await apiClient.get('/users', { params: cleanParams(params) });
     return data.data;
@@ -19,7 +23,7 @@ export const userService = {
 
   async listAgents(params = {}) {
     if (IS_DEMO_MODE) {
-      return demoStore.listAgents();
+      return (await getDemoStore()).listAgents();
     }
     const { data } = await apiClient.get('/users/agents', { params });
     return data.data.agents;
@@ -27,7 +31,7 @@ export const userService = {
 
   async createAgent(payload) {
     if (IS_DEMO_MODE) {
-      return demoStore.createAgent(payload);
+      return (await getDemoStore()).createAgent(payload);
     }
     const { data } = await apiClient.post('/users/agents', payload);
     return data.data.user;
@@ -35,7 +39,7 @@ export const userService = {
 
   async updateStatus(id, isActive) {
     if (IS_DEMO_MODE) {
-      return demoStore.toggleUserStatus(id, isActive);
+      return (await getDemoStore()).toggleUserStatus(id, isActive);
     }
     const { data } = await apiClient.patch(`/users/${id}/status`, { isActive });
     return data.data.user;
@@ -43,7 +47,7 @@ export const userService = {
 
   async updateProfile(payload) {
     if (IS_DEMO_MODE) {
-      return demoStore.updateProfile(payload);
+      return (await getDemoStore()).updateProfile(payload);
     }
     const { data } = await apiClient.patch('/users/profile', payload);
     return data.data.user;
@@ -53,7 +57,7 @@ export const userService = {
 export const analyticsService = {
   async getDashboard(params = {}) {
     if (IS_DEMO_MODE) {
-      return demoStore.getDashboardAnalytics();
+      return (await getDemoStore()).getDashboardAnalytics();
     }
     const { data } = await apiClient.get('/analytics/dashboard', { params });
     return data.data;
@@ -61,7 +65,7 @@ export const analyticsService = {
 
   async getTrends(params = {}) {
     if (IS_DEMO_MODE) {
-      return demoStore.getTrends();
+      return (await getDemoStore()).getTrends();
     }
     const { data } = await apiClient.get('/analytics/trends', { params });
     return data.data.trends;
@@ -69,7 +73,7 @@ export const analyticsService = {
 
   async getAgents() {
     if (IS_DEMO_MODE) {
-      return demoStore.getAgentWorkload();
+      return (await getDemoStore()).getAgentWorkload();
     }
     const { data } = await apiClient.get('/analytics/agents');
     return data.data.agents;
@@ -79,7 +83,7 @@ export const analyticsService = {
 export const reportService = {
   async exportTicketsCsv(params = {}) {
     if (IS_DEMO_MODE) {
-      const { items } = demoStore.listTickets({ ...params, limit: 200 });
+      const { items } = (await getDemoStore()).listTickets({ ...params, limit: 200 });
       const header = 'Ticket Number,Subject,Category,Priority,Status,Customer,Assigned Agent,Created At';
       const rows = items.map((t) =>
         [
