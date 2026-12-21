@@ -156,7 +156,30 @@ Complete endpoint specifications, validation rules, RBAC permissions, and respon
 
 ## 12. Application Screenshots
 
-_Screenshots have not been captured yet — see the verified live test results and architecture docs while a local MongoDB instance is configured for visual walkthrough capture._
+All screenshots below were captured from the live SupportDesk MERN application connected to Express and MongoDB (demo fixtures disabled).
+
+### Landing Page & Authentication
+| Landing Page | Login Page |
+|---|---|
+| ![Landing Page](./docs/screenshots/01-landing.png) | ![Login Page](./docs/screenshots/02-login.png) |
+
+### Role-Based Dashboards
+| Admin Dashboard | Agent Dashboard |
+|---|---|
+| ![Admin Dashboard](./docs/screenshots/07-admin-dashboard.png) | ![Agent Dashboard](./docs/screenshots/05-agent-dashboard.png) |
+
+| Customer Dashboard | Analytics & Reports |
+|---|---|
+| ![Customer Dashboard](./docs/screenshots/03-customer-dashboard.png) | ![Analytics Dashboard](./docs/screenshots/09-analytics.png) |
+
+### Ticket Workflows & Mobile View
+| Create Ticket | Ticket Management Table |
+|---|---|
+| ![Create Ticket](./docs/screenshots/04-create-ticket.png) | ![Ticket Management Table](./docs/screenshots/08-ticket-table.png) |
+
+| Ticket Detail & Private Internal Notes | Mobile Responsive View (`390x844`) |
+|---|---|
+| ![Ticket Detail Conversation](./docs/screenshots/06-ticket-detail.png) | ![Mobile Responsive View](./docs/screenshots/10-mobile-view.png) |
 
 ---
 
