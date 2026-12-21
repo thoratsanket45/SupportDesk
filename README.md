@@ -2,6 +2,9 @@
 
 SupportDesk is a full-stack **MERN** (MongoDB, Express.js, React.js, Node.js) web application for managing customer support requests, ticket lifecycles, automated agent assignment, SLA deadlines, internal staff collaboration, and support analytics.
 
+- **Live Deployment**: https://supportdesk-b97z.onrender.com (Health check: https://supportdesk-b97z.onrender.com/api/health)
+- **GitHub Repository**: https://github.com/thoratsanket45/SupportDesk
+
 Developed for the Software Developer Internship technical assessment at **Frigga Cloud**, with five core backend engineering activities intentionally reserved for implementation via the **Code0 VS Code Extension**.
 
 ---
