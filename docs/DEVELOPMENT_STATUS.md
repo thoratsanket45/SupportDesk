@@ -12,8 +12,8 @@
 - [x] **Activity 1**: MongoDB Models (`server/src/models/{User,Ticket,Comment,ActivityLog,Notification}.js`) — _Completed in Code0 & verified_
 - [x] **Activity 2**: Authentication & RBAC (`server/src/{controllers/authController,routes/authRoutes,middleware/authMiddleware,middleware/roleMiddleware,services/authService,utils/tokenUtils,validators/authValidator}.js`) — _Completed in Code0 & verified_
 - [x] **Activity 3**: Ticket Management REST APIs (`server/src/{controllers/ticketController,routes/ticketRoutes,services/ticketService,validators/ticketValidator}.js`) — _Completed in Code0 & verified_
-- [ ] **Activity 4**: Automatic Agent Assignment & SLA Management (`server/src/{services/assignmentService,services/slaService,utils/slaCalculator}.js`) — _In progress in Code0_
-- [ ] **Activity 5**: Backend Integration Tests (`server/tests/{auth,ticket,assignment,sla,accessControl}.test.js`)
+- [x] **Activity 4**: Automatic Agent Assignment & SLA Management (`server/src/{services/assignmentService,services/slaService,utils/slaCalculator}.js`) — _Completed in Code0 & verified_
+- [ ] **Activity 5**: Backend Integration Tests (`server/tests/{auth,ticket,assignment,sla,accessControl}.test.js`) — _Ready for Code0_
 
 ## Post-Code0 Integration Checklist (Phase 5)
 - [ ] Implement development seed script (`server/src/scripts/seed.js`) after Activities 1 & 2

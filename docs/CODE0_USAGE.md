@@ -78,17 +78,23 @@
 ---
 
 ## Activity 4: Automatic Agent Assignment and SLA Management
-- **Status**: Pending
-- **Date**: _TBD_
-- **Development Problem**: _TBD_
-- **Actual Prompt Used**: _Reference `docs/CODE0_PROMPTS.md` (Prompt 4)_
-- **Code0 Suggestions**: _TBD_
-- **Files Modified**: _TBD_
-- **Changes Accepted / Rejected**: _TBD_
-- **Independent Verification Performed**: _TBD_
-- **Test Results**: _TBD_
-- **Final Outcome**: _TBD_
-- **Related Git Commit**: _TBD_
+- **Status**: Completed & Verified
+- **Date**: 2026-12-21
+- **Development Problem**: Implement lowest-workload active agent automatic assignment with deterministic fair tie-breaking and concurrency handling, plus UTC elapsed-hour SLA deadline calculation, overdue detection, ticket SLA enrichment, and aggregation-based SLA compliance summaries.
+- **Actual Prompt Used**:
+  > Implement automatic agent assignment and SLA management for my existing SupportDesk MERN application. Read the existing ticket service, user model, ticket model, API contracts and integration documentation. Select only active support agents, calculate active workload, assign to least-loaded agent with fair deterministic tie-breaking, keep tickets unassigned if no agents are available, preserve admin reassignment, consider simultaneous ticket creation, and implement UTC SLA deadlines (Critical 2h, High 8h, Medium 24h, Low 48h), overdue detection, resolution time / SLA compliance calculation, priority change handling, and reopened ticket handling.
+- **Code0 Suggestions**: Implemented `slaCalculator.js` (pure UTC helpers), `slaService.js` (`calculateSlaDeadline`, `enrichTicketWithSla` supporting both Mongoose docs and lean objects, and single-pipeline `getSlaComplianceSummary`), and `assignmentService.js` (`selectAgentForTicket` with active workload aggregation, `lastAssignedAt` + `_id` tie-breaking, and optimistic-lock claim retries).
+- **Files Modified**:
+  - `server/src/utils/slaCalculator.js`
+  - `server/src/services/slaService.js`
+  - `server/src/services/assignmentService.js`
+- **Changes Accepted / Rejected**: All 3 generated files accepted without modification.
+- **Independent Verification Performed**:
+  - Verified exact signature compatibility with `server/src/services/ticketService.js` (`calculateSlaDeadline`, `enrichTicketWithSla`, `selectAgentForTicket`) and `server/src/services/analyticsService.js` (`getSlaComplianceSummary`).
+  - Confirmed `getCode0ModuleStatus()` now reports `models: true, auth: true, tickets: true, assignmentAndSla: true`.
+- **Test Results**: `npm run lint --workspace=server` passed with 0 errors and 0 warnings.
+- **Final Outcome**: Activity 4 completed and plugged seamlessly into both Ticket CRUD and Analytics modules.
+- **Related Git Commit**: Recorded in the Activity 4 commit on `main`.
 
 ---
 
