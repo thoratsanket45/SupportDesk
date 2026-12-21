@@ -3,7 +3,7 @@ services:
     name: supportdesk
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm start --workspace=server
     healthCheckPath: /api/health
     envVars:
@@ -17,8 +17,6 @@ services:
         generateValue: true
       - key: JWT_EXPIRES_IN
         value: 7d
-      - key: CLIENT_ORIGIN
-        sync: false
       - key: COOKIE_NAME
         value: supportdesk_token
       - key: CSRF_COOKIE_NAME
